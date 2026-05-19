@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Processing Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#626567",
+                        "surface-container-high": "#dce9ff",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-container": "#a44100",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#3525cd",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-tertiary-container": "#ffd2be",
+                        "tertiary": "#7e3000",
+                        "outline": "#777587",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-container": "#e0e3e5",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-surface": "#0b1c30",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "primary-container": "#4f46e5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#dad7ff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0b1c30",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error": "#ffffff",
+                        "secondary": "#5c5f61",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-surface": "#213145",
+                        "secondary-fixed": "#e0e3e5",
+                        "on-tertiary-fixed": "#351000",
+                        "on-surface-variant": "#464555",
+                        "inverse-primary": "#c3c0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .nav-active { border-bottom: 2px solid #3525cd; color: #3525cd; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md z-50 shadow-sm">
+<div class="flex justify-between items-center h-16 px-6 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl" data-icon="neurology">neurology</span>
+</div>
+<span class="text-lg font-bold tracking-tight text-indigo-600 font-display-lg">AI Processor</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-indigo-600 border-b-2 border-indigo-600 py-5 font-medium text-body-md transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-indigo-500 py-5 font-medium text-body-md transition-colors" href="#">History</a>
+<a class="text-slate-500 hover:text-indigo-500 py-5 font-medium text-body-md transition-colors" href="#">Assets</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Professional headshot of a software engineer in a bright, modern studio. The background is a clean, neutral gray with soft, professional directional lighting. He is wearing a minimalist navy blue sweater, looking directly at the camera with a confident, friendly expression. The overall style is high-end corporate photography with high clarity and depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXURWDn2yeju-3aeydJwdEg529J1uOCgwFSxnakFqKo9XRioJZpvXU1SyvG5PJFBKMw8le8B4TG7PdOTrd26AN5Gu-PqgLE7M9gjQJ_QPoEVZyhSp41d7zPACNP7YTePMi4OV2J21CjMcffH7gx_Nn8kWpinZfQ38LZ4L1XWqAt0PcdPKGjtzZ9iXk7e5XAfNc5WN1gwwPWpY9e-jdE7IUA9Pdk8EZ7PrE5Jek6woW1sc6e4Uw__Cc79GOjBQ_CTxU2xIA7gKxDz8"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-16 px-6 max-w-7xl mx-auto min-h-screen">
+<!-- Header Section -->
+<div class="mb-10">
+<h1 class="text-display-lg font-display-lg text-on-surface mb-2">AI Processing Dashboard</h1>
+<p class="text-body-md text-secondary max-w-2xl">Upload your user profile datasets to trigger the neural processing engine. Monitor real-time status and export validated results in multiple formats.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left: Input Area -->
+<section class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-white border border-slate-200 rounded-xl p-lg shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-headline-sm font-headline-sm">Input Area</h2>
+<span class="text-label-caps font-label-caps bg-surface-container text-primary px-3 py-1 rounded-full">CSV / JSON</span>
+</div>
+<!-- Drag & Drop Box -->
+<div class="border-2 border-dashed border-slate-200 rounded-xl p-10 flex flex-col items-center justify-center bg-slate-50 hover:bg-white hover:border-primary transition-all cursor-pointer group mb-6">
+<div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<p class="text-headline-sm font-headline-sm mb-1 text-on-surface">Click or drag to upload</p>
+<p class="text-body-sm text-secondary">Support for CSV, XLXS up to 50MB</p>
+</div>
+<!-- File Preview (Visible when file selected) -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-slate-50 border border-slate-100 mb-6">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-600" data-icon="description">description</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-medium text-on-surface">user_profiles_q4.csv</p>
+<p class="text-body-sm text-secondary">1.2 MB • Ready</p>
+</div>
+<button class="text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="close">close</span>
+</button>
+</div>
+<button class="w-full bg-primary py-4 px-6 rounded-lg text-white font-semibold flex items-center justify-center gap-2 hover:bg-indigo-700 transition-colors shadow-[0_2px_10px_rgba(53,37,205,0.2)]">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+                        Start Processing
+                    </button>
+</div>
+<!-- Empty State Card (Conceptual Illustration) -->
+<div class="bg-white border border-slate-200 rounded-xl p-lg flex flex-col items-center text-center py-12 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist abstract background featuring soft fluid shapes in shades of lavender and white. The lighting is diffused and ethereal, creating a sense of calm and technical precision. This visual serves as a subtle background pattern for a high-end software interface, emphasizing professional aesthetics and clarity." src="https://lh3.googleusercontent.com/aida/ADBb0ujSpIyG9EgafPdv2z5Q09d-Ao1n6U3H_P8tHBl3MtHMgaUd6LdhcVgAmV9vAHkMUFrU04zON9nobJ9E75-AWpigxotiXPF6kyWoQcwrmjMBKCajf93aOdQECw1ECIzqAPpGnbQ-rHKUl0j8uAcaZB6Jiu013-gA_Xt4vrxKWoBsTADOyZiQObA0JGgc2-Se9BvMfo-ysyYXdLI-Aq1HSHZFWUYV1HIsCgd_tNxreX9up86iUY37pDxsuiFt8kZWBO67-Q-oEQfWmA"/>
+</div>
+<div class="w-24 h-24 mb-6 opacity-40">
+<span class="material-symbols-outlined text-[64px] text-slate-300" data-icon="data_exploration">data_exploration</span>
+</div>
+<p class="text-headline-sm font-headline-sm mb-2 text-slate-600">No active process</p>
+<p class="text-body-sm text-slate-400 px-10">Upload a dataset to see the neural analysis engine in action with real-time feedback.</p>
+</div>
+</section>
+<!-- Right: Processing Status -->
+<section class="lg:col-span-7">
+<div class="bg-white border border-slate-200 rounded-xl p-lg shadow-sm h-full">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-headline-sm font-headline-sm">Processing Status</h2>
+<p class="text-body-sm text-secondary mt-1">Analyzing 1,420 entries</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-display-lg text-primary">64%</span>
+</div>
+</div>
+<!-- Global Progress Bar -->
+<div class="w-full h-3 bg-slate-100 rounded-full mb-10 relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all" style="width: 64%;"></div>
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent w-20 animate-pulse"></div>
+</div>
+<div class="space-y-4">
+<!-- Active Row Card - Completed -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle" data-weight="fill">check_circle</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">sarah.chen@techglobal.com</p>
+<p class="text-body-sm text-secondary">Profile Validation complete</p>
+</div>
+</div>
+<span class="text-label-caps font-label-caps text-green-700 bg-green-100 px-3 py-1 rounded-full">Completed</span>
+</div>
+<!-- Active Row Card - Processing -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-primary/20 bg-indigo-50/30">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary animate-spin" data-icon="progress_activity">progress_activity</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">marcus.v@innovate.io</p>
+<p class="text-body-sm text-secondary">Neural mapping in progress...</p>
+</div>
+</div>
+<span class="text-label-caps font-label-caps text-primary bg-white border border-primary/20 px-3 py-1 rounded-full">Processing</span>
+</div>
+<!-- Active Row Card - Pending -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-slate-100 opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="pending">pending</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">julia.stone@design.net</p>
+<p class="text-body-sm text-secondary">Queued for analysis</p>
+</div>
+</div>
+<span class="text-label-caps font-label-caps text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Pending</span>
+</div>
+<!-- Active Row Card - Pending -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-slate-100 opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="pending">pending</span>
+</div>
+<div>
+<p class="text-body-md font-medium text-on-surface">d.lee@quantum-res.com</p>
+<p class="text-body-sm text-secondary">Queued for analysis</p>
+</div>
+</div>
+<span class="text-label-caps font-label-caps text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Pending</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Results Section Table -->
+<section class="mt-gutter">
+<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+<h2 class="text-headline-md font-headline-md">Processed Results</h2>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-body-sm font-medium flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span> Filter
+                        </button>
+<button class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-body-sm font-medium flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span> Export All
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white">
+<th class="px-6 py-4 text-label-caps font-label-caps text-slate-500 border-b border-slate-100">User Email</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-slate-500 border-b border-slate-100">Status</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-slate-500 border-b border-slate-100">AI Confidence</th>
+<th class="px-6 py-4 text-label-caps font-label-caps text-slate-500 border-b border-slate-100 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-xs">SC</div>
+<span class="text-body-md font-medium text-on-surface">sarah.chen@techglobal.com</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-2 text-green-600 text-body-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Validated
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 max-w-[100px] h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 rounded-full" style="width: 98%;"></div>
+</div>
+<span class="text-body-sm text-secondary">98%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-md text-body-sm font-medium hover:bg-slate-200 transition-colors">View JSON</button>
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-md text-body-sm font-medium hover:bg-slate-200 transition-colors">View PDF</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-xs">RJ</div>
+<span class="text-body-md font-medium text-on-surface">robert.jones@infinitum.org</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-2 text-green-600 text-body-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Validated
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 max-w-[100px] h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 rounded-full" style="width: 94%;"></div>
+</div>
+<span class="text-body-sm text-secondary">94%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-md text-body-sm font-medium hover:bg-slate-200 transition-colors">View JSON</button>
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-md text-body-sm font-medium hover:bg-slate-200 transition-colors">View PDF</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-xs">AM</div>
+<span class="text-body-md font-medium text-on-surface">alyssa.m@cloudcorp.com</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-2 text-amber-600 text-body-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span> Warning
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 max-w-[100px] h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-amber-500 rounded-full" style="width: 72%;"></div>
+</div>
+<span class="text-body-sm text-secondary">72%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-md text-body-sm font-medium hover:bg-slate-200 transition-colors">View JSON</button>
+<button class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-md text-body-sm font-medium hover:bg-slate-200 transition-colors">View PDF</button>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-slate-50/30 border-t border-slate-100 flex items-center justify-between">
+<p class="text-body-sm text-slate-500">Showing 3 of 1,248 processed entries</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-400 cursor-not-allowed"><span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary bg-primary text-white text-body-sm font-medium">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-white text-body-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-white text-body-sm">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-white"><span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Decorative Bento Piece -->
+<section class="mt-gutter grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-2xl p-lg flex flex-col justify-between text-white relative overflow-hidden h-[240px]">
+<div class="absolute right-0 top-0 w-1/2 h-full opacity-20 transform translate-x-10 translate-y-10 scale-150 pointer-events-none">
+<img class="w-full h-full object-cover rounded-full" data-alt="A highly detailed 3D visualization of a neural network with glowing interconnected nodes and ethereal blue light pulses flowing through fiber-optic-like lines. The scene is set in a dark, atmospheric virtual environment with soft bokeh effects and a futuristic, technological aesthetic. The colors are dominated by deep indigos and electric blues with subtle violet highlights." src="https://lh3.googleusercontent.com/aida/ADBb0uiM-W5vLUfFDSmULpVdD4_8-ETiVKuhgHk8geSskrXFxTQpNZsJrvSXEQpAdlbwtGkwlTzFgy18hrZJMHZj1TC9a48waVWgWL8016wPxo1FH5qnuvUKLxcCUDTfRhhXt6OjnqbWnkcJQZ8KXWl_SkAx4ilUhsj7-gxAlm_VFvnkAhoc6HKNfsjHtx5nX14bD-oaO_tGQamTjT-lubtibw2kyZXkIsXaxVcbrOSK2LjQLkGQDzybdz0FfXeOxlVqxQYz-u_iE6dLvg"/>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md mb-2">Upgrade to Pro Analysis</h3>
+<p class="text-body-md opacity-80 max-w-md">Unlock deep sentiment analysis, personality profiling, and professional risk assessment with our V3 Neural Core.</p>
+</div>
+<button class="w-fit bg-white text-primary px-6 py-3 rounded-lg font-bold hover:bg-indigo-50 transition-colors shadow-lg">Learn more about Pro</button>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-lg flex flex-col justify-center items-center text-center shadow-sm">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm mb-2">Smart Insights</h3>
+<p class="text-body-sm text-secondary">AI identified 12 missing fields in your current dataset. Click to auto-repair.</p>
+<button class="mt-4 text-primary font-semibold text-body-sm hover:underline">Auto-repair now</button>
+</div>
+</section>
+</main>
+<footer class="py-12 border-t border-slate-200 bg-white">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-slate-200 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600 text-sm" data-icon="neurology">neurology</span>
+</div>
+<span class="text-sm font-bold text-slate-400 tracking-tight">AI Processor v2.4.0</span>
+</div>
+<div class="flex gap-8 text-body-sm text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">API Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">System Status</a>
+</div>
+<p class="text-body-sm text-slate-400">© 2024 AI Processing Systems Inc.</p>
+</div>
+</footer>
+</body></html>

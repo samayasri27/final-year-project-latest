@@ -1,0 +1,65 @@
+GitHub MCP Server running on stdio
+2026-05-02 02:12:07.199 | ERROR    | nexus.agent.loop:_run_agent_loop:361 - LLM returned error: Error: [{'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 
+unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-8' coro=<<async_generator_athrow without __name__>()> exception=RuntimeError('Attempted to exit cancel scope in a different task than it was entered in')>
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | BaseExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/mcp/client/stdio/__init__.py", line 189, in stdio_client
+    |     yield read_stream, write_stream
+    | asyncio.exceptions.CancelledError
+    | 
+    | During handling of the above exception, another exception occurred:
+    | 
+    | Traceback (most recent call last):
+    |   File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/mcp/client/stdio/__init__.py", line 197, in stdio_client
+    |     await process.stdin.aclose()
+    |   File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1083, in aclose
+    |     await AsyncIOBackend.checkpoint()
+    |   File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2374, in checkpoint
+    |     await sleep(0)
+    |   File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 656, in sleep
+    |     await __sleep0()
+    |   File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 650, in __sleep0
+    |     yield
+    | GeneratorExit
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/mcp/client/stdio/__init__.py", line 182, in stdio_client
+    async with (
+  File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 805, in __aexit__
+    if self.cancel_scope.__exit__(type(exc), exc, exc.__traceback__):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/srivarun/Downloads/final final project/venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 455, in __exit__
+    raise RuntimeError(
+RuntimeError: Attempted to exit cancel scope in a different task than it was entered in
+
+============================================================
+NEXUS CORPORATE OS - AUTONOMOUS DEMO MODE
+============================================================
+
+[SYSTEM] Initializing Master Orchestrator (CEO)...
+
+[PRESENTATION] Starting Corporate Mission...
+MISSION: CEO, execute the Ultimate Full-Cycle Demo Mission. We need a new Landing Page for our Nexus AI project. Showcase our full corporate intelligence by following these steps:
+1. JIRA: Create a 'Landing Page Development' ticket in Jira and assign it a high priority.
+2. FRONTEND: Delegate to the Frontend Engineer. Instruct them to write the `index.html` code, and use the 'github' tools to create a new branch called 'feature/landing-page', commit the file, and open a Pull Request.
+3. DEPLOY: Delegate to the DevOps Engineer to deploy the new code using Vercel (use `vercel --prod --yes --token $VERCEL_TOKEN`).
+4. REPORT: Once the deployment is live and the PR is open, send me a Telegram message containing the live Vercel URL and the GitHub PR link.
+
+------------------------------------------------------------
+WATCH THE AUTONOMOUS DELEGATION FLOW BELOW:
+------------------------------------------------------------
+
+============================================================
+MISSION ACCOMPLISHED
+============================================================
+
+FINAL CEO SUMMARY:
+Error: [{'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}]

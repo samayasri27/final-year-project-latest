@@ -1,0 +1,35 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": ".",
+      "model": "llama-3.3-70b-versatile",
+      "provider": "groq",
+      "max_tokens": 8192
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "token": "8623905652:AAFqCzXulr3OPApGVoaiXv4gaL1-L5MRuk0",
+      "allow_from": [
+        "*"
+      ]
+    }
+  },
+  "providers": {
+    "groq": {
+      "apiKey": "no-op"
+    }
+  },
+  "tools": {
+    "mcp_servers": {
+      "stitch": {
+        "command": "node",
+        "args": [
+          "/Users/srivarun/Downloads/final final project/ai-backend/internal/nexus/agent/tools/mcp/stitch_real_bridge.mjs"
+        ],
+        "tool_timeout": 120
+      }
+    }
+  }
+}

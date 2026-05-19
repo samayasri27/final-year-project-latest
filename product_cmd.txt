@@ -1,0 +1,3 @@
+ source venv/bin/activate
+export PYTHONPATH=$(pwd)/ai-backend/internal
+python3 ai-backend/scratch/integration_tests/master_demo_flow.py

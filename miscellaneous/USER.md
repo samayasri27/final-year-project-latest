@@ -1,0 +1,1 @@
+The user is the one who interacts with the system.

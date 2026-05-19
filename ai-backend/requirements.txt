@@ -1,0 +1,16 @@
+loguru
+typer
+prompt_toolkit
+rich
+aiohttp
+pydantic
+pydantic-settings
+jinja2
+tomli; python_version < "3.11"
+chromadb
+openai
+tiktoken
+requests
+google-auth
+google-auth-oauthlib
+python-dotenv

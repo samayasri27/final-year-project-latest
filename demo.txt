@@ -1,0 +1,56 @@
+Here is your Nexus AI Demo Cheat Sheet. Follow these 3 steps in order to give a perfect presentation to the judges.
+
+Preparation (Run this first)
+Open your terminal in the project root and set up your environment:
+
+bash
+source venv/bin/activate
+export PYTHONPATH=$PYTHONPATH:$(pwd)/ai-backend/internal
+Step 1: The Engineering Mission (UI & Deployment)
+Goal: Show how Nexus uses Google Stitch to design and Vercel to deploy autonomously.
+
+File: ai-backend/scratch/integration_tests/master_demo_flow.py
+Command:
+bash
+python3 ai-backend/scratch/integration_tests/master_demo_flow.py
+
+
+Step 2: The Intelligence Mission (Research & Socials)
+Goal: Show the Market Researcher scraping trends (Apify) and the PR Manager posting to Twitter.
+
+File: ai-backend/scratch/integration_tests/marketing_mission.py
+Command:
+bash
+python3 ai-backend/scratch/integration_tests/marketing_mission.py
+Step 3: The Live Executive Agent (Telegram Control)
+Goal: Show the backend server running live and responding to your phone commands.
+
+File: ai-backend/internal/nexus/__main__.py
+Command:
+bash
+source venv/bin/activate && export PYTHONPATH=$(pwd)/ai-backend/internal && dotenv -f .env run venv/bin/python3 -m nexus gateway --config ai-backend/config.json --workspace .
+Action: Once you see "Telegram bot @project_nexus_final_bot connected", send a message on Telegram to your bot:
+"Nexus, read the 2025 marketing plan and email a summary to 
+
+avenger3202@gmail.com
+. Let me know when it's done."
+
+Quick Summary for Judges
+Mission 1: Proves we can Build & Deploy (Stitch AI + GitHub + Vercel).
+Mission 2: Proves we can Analyze & Amplify (Apify + Twitter + Google Docs).
+Mission 3: Proves we can Orchestrate via Voice/Chat (The "Soul" of the CEO Agent).
+You are ready! Good luck with the final presentation! 🚀
+===========================================
+🚀 NEXUS UNIFIED COMMAND CENTER (TELEGRAM)
+===========================================
+
+1. START THE LISTENER:
+   source venv/bin/activate
+   python3 ai-backend/scratch/integration_tests/telegram_listener.py
+
+2. TELEGRAM COMMANDS:
+   - "Research AI Trends 2026"  -> Triggers Marketing Mission (Doc/Sheet Update)
+   - "Deploy the product"       -> Triggers Product Mission (Jira/GitHub/Vercel)
+   - "Email user@gmail.com..."  -> Triggers Gemini-powered Email dispatch
+
+Note: All commands are executed autonomously by Nexus Agents.

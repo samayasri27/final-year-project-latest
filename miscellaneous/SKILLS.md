@@ -1,0 +1,1 @@
+The skills are the ones that help us complete tasks.

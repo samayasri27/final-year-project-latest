@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nexus AI | Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #08080a; color: white; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .terminal { font-family: 'JetBrains Mono', monospace; background: #000; color: #10b981; border: 1px solid #1f2937; }
+        .btn-grad { background: linear-gradient(135deg, #3b82f6, #8b5cf6); transition: all 0.3s; }
+        .btn-grad:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4); }
+        .btn-grad:disabled { opacity: 0.5; cursor: not-allowed; }
+        .tab-active { border-bottom: 2px solid #3b82f6; color: #3b82f6; }
+    </style>
+</head>
+<body class="min-h-screen p-10">
+    <div class="max-w-6xl mx-auto">
+        <header class="flex justify-between items-center mb-16">
+            <div>
+                <h1 class="text-5xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-500">NEXUS CORE</h1>
+                <p class="text-gray-500 mt-2">Enterprise Multi-Agent Orchestration Platform</p>
+            </div>
+            <nav class="flex gap-10 text-sm font-semibold tracking-widest">
+                <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-active py-2">MISSIONS</button>
+                <button onclick="showTab('agents')" id="tab-agents" class="text-gray-500 hover:text-white py-2">ECOSYSTEM</button>
+            </nav>
+        </header>
+
+        <div id="view-dashboard" class="space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass p-10 rounded-3xl relative overflow-hidden group">
+                    <h3 class="text-2xl font-bold mb-3">Product Engineering</h3>
+                    <p class="text-gray-400 mb-8 text-sm leading-relaxed">Execute the full Jira → GitHub → Vercel production cycle.</p>
+                    <button id="btn-product" onclick="runMission('product')" class="w-full btn-grad py-5 rounded-2xl font-bold uppercase tracking-widest text-sm">Launch Production Cycle</button>
+                </div>
+                <div class="glass p-10 rounded-3xl relative overflow-hidden group">
+                    <h3 class="text-2xl font-bold mb-3">Market Strategy</h3>
+                    <p class="text-gray-400 mb-8 text-sm leading-relaxed">Launch AI Research Dept to update Google Strategy Docs & Sheets.</p>
+                    <button id="btn-marketing" onclick="runMission('marketing')" class="w-full btn-grad py-5 rounded-2xl font-bold uppercase tracking-widest text-sm">Initialize Market Intel</button>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                <div class="bg-zinc-900/50 px-6 py-4 border-b border-white/5 flex justify-between items-center">
+                    <span class="text-[10px] font-mono text-gray-400 uppercase tracking-[0.3em]">Neural Stream Output</span>
+                    <button onclick="clearTerminal()" class="text-[10px] text-gray-500 hover:text-white transition uppercase tracking-widest">Clear Log</button>
+                </div>
+                <div id="terminal" class="terminal p-8 h-[450px] overflow-y-auto text-xs font-mono leading-relaxed whitespace-pre-wrap">[SYSTEM] Waiting for mission command...</div>
+            </div>
+        </div>
+
+        <div id="view-agents" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-3xl border-t-2 border-blue-500/30">
+                <h4 class="text-xl font-bold mb-2">CEO Agent</h4>
+                <p class="text-gray-500 text-xs mb-6">Orchestrates cross-departmental missions.</p>
+            </div>
+            <div class="glass p-8 rounded-3xl border-t-2 border-purple-500/30">
+                <h4 class="text-xl font-bold mb-2">DevOps Manager</h4>
+                <p class="text-gray-500 text-xs mb-6">Vercel & GitHub automations.</p>
+            </div>
+            <div class="glass p-8 rounded-3xl border-t-2 border-yellow-500/30">
+                <h4 class="text-xl font-bold mb-2">Office Dept</h4>
+                <p class="text-gray-500 text-xs mb-6">Google Docs & Sheets integration.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            document.getElementById('view-dashboard').classList.toggle('hidden', tab !== 'dashboard');
+            document.getElementById('view-agents').classList.toggle('hidden', tab !== 'agents');
+            document.getElementById('tab-dashboard').classList.toggle('tab-active', tab === 'dashboard');
+            document.getElementById('tab-agents').classList.toggle('tab-active', tab === 'agents');
+        }
+
+        function clearTerminal() {
+            document.getElementById('terminal').innerHTML = '[SYSTEM] Terminal Cleared.\n';
+        }
+
+        function runMission(type) {
+            const term = document.getElementById('terminal');
+            const btnP = document.getElementById('btn-product');
+            const btnM = document.getElementById('btn-marketing');
+            
+            btnP.disabled = true; btnM.disabled = true;
+            term.innerHTML += `\n[LAUNCH] Starting REAL ${type.toUpperCase()} Mission...\n`;
+            
+            const eventSource = new EventSource(`/run_${type}`);
+            eventSource.onmessage = function(event) {
+                term.innerHTML += event.data;
+                term.scrollTop = term.scrollHeight;
+                if (event.data.includes('COMPLETE')) {
+                    eventSource.close();
+                    btnP.disabled = false; btnM.disabled = false;
+                }
+            };
+            eventSource.onerror = function() {
+                eventSource.close();
+                btnP.disabled = false; btnM.disabled = false;
+            };
+        }
+    </script>
+</body>
+</html>

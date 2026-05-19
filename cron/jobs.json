@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "dream",
+      "name": "dream",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "atMs": null,
+        "everyMs": 7200000,
+        "expr": null,
+        "tz": null
+      },
+      "payload": {
+        "kind": "system_event",
+        "message": "",
+        "deliver": false,
+        "channel": null,
+        "to": null
+      },
+      "state": {
+        "nextRunAtMs": 1779174104685,
+        "lastRunAtMs": 1779166904681,
+        "lastStatus": "ok",
+        "lastError": null,
+        "runHistory": [
+          {
+            "runAtMs": 1779000859504,
+            "status": "ok",
+            "durationMs": 7,
+            "error": null
+          },
+          {
+            "runAtMs": 1779008059514,
+            "status": "ok",
+            "durationMs": 15,
+            "error": null
+          },
+          {
+            "runAtMs": 1779015259547,
+            "status": "ok",
+            "durationMs": 30,
+            "error": null
+          },
+          {
+            "runAtMs": 1779022459582,
+            "status": "ok",
+            "durationMs": 22,
+            "error": null
+          },
+          {
+            "runAtMs": 1779029659612,
+            "status": "ok",
+            "durationMs": 25,
+            "error": null
+          },
+          {
+            "runAtMs": 1779036859641,
+            "status": "ok",
+            "durationMs": 20,
+            "error": null
+          },
+          {
+            "runAtMs": 1779044059673,
+            "status": "ok",
+            "durationMs": 17,
+            "error": null
+          },
+          {
+            "runAtMs": 1779057148452,
+            "status": "ok",
+            "durationMs": 33,
+            "error": null
+          },
+          {
+            "runAtMs": 1779068682664,
+            "status": "ok",
+            "durationMs": 6,
+            "error": null
+          },
+          {
+            "runAtMs": 1779077633769,
+            "status": "ok",
+            "durationMs": 7,
+            "error": null
+          },
+          {
+            "runAtMs": 1779084833784,
+            "status": "ok",
+            "durationMs": 30,
+            "error": null
+          },
+          {
+            "runAtMs": 1779092033827,
+            "status": "ok",
+            "durationMs": 19,
+            "error": null
+          },
+          {
+            "runAtMs": 1779100350797,
+            "status": "ok",
+            "durationMs": 28,
+            "error": null
+          },
+          {
+            "runAtMs": 1779107550829,
+            "status": "ok",
+            "durationMs": 24,
+            "error": null
+          },
+          {
+            "runAtMs": 1779115434097,
+            "status": "ok",
+            "durationMs": 7,
+            "error": null
+          },
+          {
+            "runAtMs": 1779126638423,
+            "status": "ok",
+            "durationMs": 7,
+            "error": null
+          },
+          {
+            "runAtMs": 1779135100134,
+            "status": "ok",
+            "durationMs": 4,
+            "error": null
+          },
+          {
+            "runAtMs": 1779143258602,
+            "status": "ok",
+            "durationMs": 5,
+            "error": null
+          },
+          {
+            "runAtMs": 1779158451901,
+            "status": "ok",
+            "durationMs": 5,
+            "error": null
+          },
+          {
+            "runAtMs": 1779166904681,
+            "status": "ok",
+            "durationMs": 4,
+            "error": null
+          }
+        ]
+      },
+      "createdAtMs": 1777834901217,
+      "updatedAtMs": 1779166904685,
+      "deleteAfterRun": false
+    }
+  ]
+}

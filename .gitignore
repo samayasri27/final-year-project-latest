@@ -1,0 +1,14 @@
+frontend/node_modules
+venv
+.vercel
+.env
+*.jsonl
+*.sqlite3
+*.db
+ai-backend/internal/credentials/
+ai-backend/scratch/
+scratch/
+memory/
+sessions/
+gateway.log
+.DS_Store

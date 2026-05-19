@@ -1,0 +1,362 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Roboto+Mono:wght@400;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#5b4300",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-container": "#00622e",
+                        "on-surface-variant": "#bac9cc",
+                        "primary-container": "#00e5ff",
+                        "inverse-primary": "#006875",
+                        "on-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#00626e",
+                        "tertiary": "#ffebc6",
+                        "surface-container-highest": "#353534",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-bright": "#3a3939",
+                        "surface-variant": "#353534",
+                        "secondary-fixed": "#62ff96",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#725400",
+                        "on-secondary-fixed-variant": "#005226",
+                        "on-secondary-fixed": "#00210b",
+                        "tertiary-container": "#ffc948",
+                        "surface-container-high": "#2a2a2a",
+                        "primary": "#c3f5ff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-background": "#e5e2e1",
+                        "surface": "#131313",
+                        "on-primary-fixed": "#001f24",
+                        "secondary-fixed-dim": "#00e475",
+                        "surface-tint": "#00daf3",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary": "#7dffa2",
+                        "background": "#131313",
+                        "on-primary": "#00363d",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#261a00",
+                        "outline-variant": "#3b494c",
+                        "primary-fixed": "#9cf0ff",
+                        "tertiary-fixed": "#ffdf9e",
+                        "primary-fixed-dim": "#00daf3",
+                        "surface-container": "#201f1f",
+                        "tertiary-fixed-dim": "#fabd00",
+                        "on-secondary": "#003918",
+                        "inverse-on-surface": "#313030",
+                        "secondary-container": "#05e777",
+                        "outline": "#849396",
+                        "on-tertiary": "#3f2e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Roboto Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(32, 31, 31, 0.7);
+        }
+        .glow-critical {
+            box-shadow: 0 0 15px rgba(255, 180, 171, 0.1);
+            border: 1px solid rgba(255, 180, 171, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-[#131313]/80 backdrop-blur-xl border-b border-[#3B494C]/15 fixed top-0 z-50 w-full">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-[1920px] mx-auto font-['Inter'] antialiased tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#C3F5FF]">Nexus AI</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#E5E2E1]/60 hover:bg-[#E5E2E1]/10 transition-colors px-3 py-1 rounded" href="#">Command</a>
+<a class="text-[#E5E2E1]/60 hover:bg-[#E5E2E1]/10 transition-colors px-3 py-1 rounded" href="#">Operations</a>
+<a class="text-[#C3F5FF] border-b-2 border-[#C3F5FF] pb-1 font-medium" href="#">Agile</a>
+<a class="text-[#E5E2E1]/60 hover:bg-[#E5E2E1]/10 transition-colors px-3 py-1 rounded" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center gap-2 px-3 py-1 bg-surface-container-lowest rounded-lg border border-outline-variant/15">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">System Status</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-[#E5E2E1]/60 hover:bg-[#E5E2E1]/10 transition-colors rounded">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#E5E2E1]/60 hover:bg-[#E5E2E1]/10 transition-colors rounded">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+</div>
+<img class="w-8 h-8 rounded-lg object-cover border border-primary/20" data-alt="Cybernetic profile avatar with blue neon accents and digital overlay patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzEHFbAKEMDPYtIgAbNcC2xYWybwEvJChe86AsHYXI2JmdhLpB2zoYz-KFI_iNRqLA-Slf2uwie6d-kLKJvSbJ-QO02uVukL-JzeyWmKPabU00xHjkYeFHXfoXQyvyAO7a20wqb1qmL3jzvXTZZmIxRnj-cF9XKg2Kt-Epx5e5BeIKRhbA0wYxH-spWSO6attvDZpP3sqcSGMOBNItW_Xokh3mWCs9BkLQ1tCJLyjY_4VZ-_mVg0fgglItC2Y_r11Xe6iKjfyMaHo"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#0E0E0E] border-r border-[#3B494C]/15 hidden xl:flex flex-col pt-16 z-40">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center border border-primary-container/20">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<div>
+<h2 class="text-xs font-label uppercase tracking-widest text-[#C3F5FF]">Corporate Pulse</h2>
+<p class="text-[10px] text-[#E5E2E1]/40 font-label">Active Workforce: 128</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#E5E2E1]/40 hover:text-[#C3F5FF] hover:bg-[#E5E2E1]/5 transition-all duration-300 rounded group" href="#">
+<span class="material-symbols-outlined text-sm">hub</span>
+<span class="text-xs font-label uppercase tracking-widest">Fleet Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#E5E2E1]/40 hover:text-[#C3F5FF] hover:bg-[#E5E2E1]/5 transition-all duration-300 rounded group" href="#">
+<span class="material-symbols-outlined text-sm">monetization_on</span>
+<span class="text-xs font-label uppercase tracking-widest">Token Flow</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#C3F5FF]/10 text-[#C3F5FF] border-r-4 border-[#C3F5FF] transition-all duration-300 rounded-l-lg group" href="#">
+<span class="material-symbols-outlined text-sm">memory</span>
+<span class="text-xs font-label uppercase tracking-widest">Compute Hub</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#E5E2E1]/40 hover:text-[#C3F5FF] hover:bg-[#E5E2E1]/5 transition-all duration-300 rounded group" href="#">
+<span class="material-symbols-outlined text-sm">security</span>
+<span class="text-xs font-label uppercase tracking-widest">Security</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#E5E2E1]/40 hover:text-[#C3F5FF] hover:bg-[#E5E2E1]/5 transition-all duration-300 rounded group" href="#">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span class="text-xs font-label uppercase tracking-widest">Logs</span>
+</a>
+</nav>
+<button class="mt-8 w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed py-3 px-4 rounded-lg text-xs font-bold uppercase tracking-tighter flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                Deploy New Agent
+            </button>
+</div>
+<div class="mt-auto p-6 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-[#E5E2E1]/40 hover:text-[#C3F5FF] hover:bg-[#E5E2E1]/5 transition-all rounded" href="#">
+<span class="material-symbols-outlined text-sm">analytics</span>
+<span class="text-[10px] font-label uppercase tracking-widest">Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#E5E2E1]/40 hover:text-[#C3F5FF] hover:bg-[#E5E2E1]/5 transition-all rounded" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="text-[10px] font-label uppercase tracking-widest">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="xl:ml-64 pt-20 pb-12 px-6">
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tighter text-primary mb-2">Agile Operations: Nexus-01</h1>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Real-time Autonomous Workflow Active
+                </p>
+</div>
+<div class="flex gap-3">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Sleek abstract digital representation of an AI agent, glowing cyan core" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb9kCChj-CxR-YEeq-wekEedVFgoneAr2kQfM5rOBXkp_u9Cyt6aX_i7nAZErG3w8jqnvHv5ljP34F12wdtoKVQpLD6tGg5RWYM-f6YmGKaapS9OfJ3BZKpo_TgvmMchDa0RfvIe_P5fgM84TJDqJkFzXpOZN8dGZDDz82kyIDiSblGqQaMNraz4W92KFGcELogR_0Yi_P5mG5qAUV0F7GY2Ws57jVtKMtHp4jQL2GAMszV20T-1mDgfa9u3OuqxEHfsRxxnUvHrc"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Abstract digital entity, purple geometric patterns, AI assistant avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCggipiGiUe4Jq_T4nj8EKTcGN8tpMKGbooKzlC2LccTfRQHJN2V44fsKy6q76gu8C9S_jWoKk78JYULYjMtnirmkPpNPFFQciJaBMIE5f0dnJ5TOlSjppc0w5bH_RwGFsneTewDf8BNNVKc6hWm35FG9ZzfMXa_2Zj5seO_2UPKJD6IBtbVcOuu1P5DjN18UGuAt-KzhxQsYrtioLX1kI9MW7mcqANCtU6x78VSRI_sJkEhGanLj-okbnUQlYD-N5UeALF-O-8uBc"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Golden digital fractal, intelligence module visualization avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSuV9F26s0-QKPTNh_YQueJ0o2fGeN0AWpgEdXC1sgcVIMxzUgdv9LHRW1TFBvrT1-xNxSdTAql1m2Ui4e1wsSFRe6NWm-UHGFMcOlJQXCsFbO6lWXlwykxkeN3o5V1kVQnhsf4-z8xSaUoDv7CvZO7vEye90mcIme-EKIscTKCvPutxgRikkIa38tIXyKzGznCTMr6FkElUp2cdQWzvdw-kMB9cBmSr6t0bpLhY8LGFlSqlV5_JpMm9sk4pzwg72_j_Ztu1YF-D8"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[10px] font-label">+12</div>
+</div>
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface px-4 py-2 rounded-lg text-xs font-label uppercase tracking-widest border border-outline-variant/20 transition-colors">
+                    Filter Logs
+                </button>
+</div>
+</header>
+<!-- Kanban Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-start">
+<!-- Column: Backlog -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Scheduled Queue</h3>
+<span class="bg-surface-container-lowest px-2 py-0.5 rounded text-[10px] font-label text-primary">14</span>
+</div>
+<!-- Ticket Card -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-label text-on-surface-variant">TX-4092</span>
+<div class="flex items-center gap-1 text-[10px] font-label text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                            AMBER
+                        </div>
+</div>
+<h4 class="text-sm font-medium mb-4 leading-relaxed">Optimize neural pathing for sub-sector 7G latency spikes.</h4>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded bg-surface-container-lowest border border-outline-variant/20" data-alt="Minimalist robotic orb with glowing blue eye, high-tech AI icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKY0AenMVrxOADGEsnqV_d9mZNVRBqnQWVD1CmropgT5t5HvuPyyGgkgdkNyhFwvDuFxzF5BLQm8qzGzQ5fG_myFCircmhgCFiyS4UB6ka4Yokr0LexG2vV6YBGz6Z125IAvSxa52ZLYyiIb2K_v29inNIJdHJxZkhvoFp_sGj0GdGv6wcbMeJKAvmeFOU8u03olMvCuGwaUOTcu22hssG7bVGQFne8JmdjtCJtbpNzFrMY0gaNerrrYcGuagGdkC1G09lrcq7eN0"/>
+<span class="text-[10px] font-label text-on-surface-variant">AGENT: EPSILON</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline-variant">more_vert</span>
+</div>
+</div>
+<!-- Ticket Card -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10 hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-label text-on-surface-variant">TX-4088</span>
+<div class="flex items-center gap-1 text-[10px] font-label text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                            LOW
+                        </div>
+</div>
+<h4 class="text-sm font-medium mb-4 leading-relaxed">Routine archive of legacy tokenized assets.</h4>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded bg-surface-container-lowest border border-outline-variant/20" data-alt="Geometric purple cube AI avatar with digital glowing edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG2-N57vcyHcdSWTM1UHQOWw_wdE1-JqYpCNuVHGRSigezXkxs3v5bdEcMIMfHMerDbOSYWkVtzkHEPfhFYXqjLexpe6_vHh4FgP0i6z5L1XhepfmM61nm4k1inlVfihecLE4OHGwsGTkxFx26NnwnJzAAxuaqKNlLOJCndsbx6wXQCMAGx5-XEjwcpgzYMRFRrjB1JuHiYOnceP_LqC-amM5bnk4A1F724x0jn9m4mvBrK9oC9y1xn638dznPyynpdrbWS776EKs"/>
+<span class="text-[10px] font-label text-on-surface-variant">AGENT: BETA</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Column: In Progress -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Active Execution</h3>
+<span class="bg-surface-container-lowest px-2 py-0.5 rounded text-[10px] font-label text-primary">03</span>
+</div>
+<!-- Active Ticket -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-primary/20 glow-critical group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-label">TX-5110</span>
+<div class="flex items-center gap-1 text-[10px] font-label text-error bg-error/10 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                            CRITICAL
+                        </div>
+</div>
+<h4 class="text-sm font-medium mb-2 leading-relaxed">Breach attempt detected in Node-Delta. Deploying counter-measures.</h4>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full mb-4 overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded bg-surface-container-lowest border border-outline-variant/20" data-alt="Ominous red and black digital mask AI avatar, security protocol specialist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2vuWRVx9w95iynmBwE6SeCj4qOTs7WXsVo5GrqxbC63olFQCkHMQfplHk2cwEMRS8OdKqOnSAXSA1l98x5TZWT3b2gZvXFlKiP54MArWYmgeI6kQvcM7nQhPgh_owH6nvq9SmHej0ZPN-CZMhwBn17pycwlxDjLD7ulSbRNR5mjoJy6rMnMQ506UrbmhaGhRXHqWKfdA2boGZUT4a0zp1Oay_YdSdOYIPGS5SaxG-M7FToQkqCVLdM30mboTdHTcQK91t3VSnQBU"/>
+<span class="text-[10px] font-label text-on-surface">AGENT: SIGMA</span>
+</div>
+<span class="text-[9px] font-label text-primary uppercase">Syncing...</span>
+</div>
+</div>
+</section>
+<!-- Column: Awaiting Approval (Critical Focus) -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-label text-xs uppercase tracking-widest text-primary font-bold">Awaiting Approval</h3>
+<span class="bg-primary px-2 py-0.5 rounded text-[10px] font-label text-on-primary">01</span>
+</div>
+<!-- Approval Focus Card -->
+<div class="bg-surface-container p-6 rounded-xl border-2 border-primary/40 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="material-symbols-outlined text-primary text-lg animate-pulse" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="mb-6">
+<span class="text-[10px] font-label text-primary-fixed-dim bg-primary/10 px-2 py-1 rounded uppercase tracking-widest mb-3 inline-block">High Stakes Action</span>
+<h4 class="text-lg font-bold tracking-tight text-on-surface mb-2">Initialize Global Token Redistribution?</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">Agent OMEGA has prepared the payload for final deployment across 12 zones. This action is irreversible.</p>
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/10 flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg border border-primary/30" data-alt="Brilliant white light sphere AI avatar, powerful and clean digital entity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU9rsRZYHlFXdyV8X0fYzn_1ibeNbQLLcDQgK7KvRrVThINlfqXAUyCj69mvXCnon1R8d9NdCdj17hk60EF5zd-o3s7D4i-Db8pHpgSlkzDOsph-xsDvuWNAjeze0otDFmLIBreLNJGr_JxFjgPeL1Wk6-ymPr-xvAsYSITL1FpRXbm2sOcbR8sXhgPYxLjNJQcOLX58_gYzj4J2XfhRMsPsHJMlpqNIcbhAGNje4Zp7Qr8CXsg9-fO9RwozpaRDOmGWjEzEK67F4"/>
+<div>
+<p class="text-[10px] font-label text-primary">AUTHORIZED AGENT</p>
+<p class="text-xs font-bold">OMEGA_PRIME</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-gradient-to-r from-primary to-primary-container hover:scale-[1.02] active:scale-95 transition-all text-on-primary-fixed py-3 rounded-lg font-bold text-xs uppercase tracking-widest shadow-[0_0_20px_rgba(195,245,255,0.3)]">
+                            Approve
+                        </button>
+<button class="bg-surface-container-highest hover:bg-error/20 hover:text-error hover:border-error/40 border border-outline-variant/30 active:scale-95 transition-all py-3 rounded-lg font-bold text-xs uppercase tracking-widest">
+                            Reject
+                        </button>
+</div>
+</div>
+</section>
+<!-- Column: Completed -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Deployment Log</h3>
+<span class="bg-surface-container-lowest px-2 py-0.5 rounded text-[10px] font-label text-secondary">42</span>
+</div>
+<!-- Completed Card -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10 opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-label text-on-surface-variant">TX-3990</span>
+<div class="flex items-center gap-1 text-[10px] font-label text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                            RESOLVED
+                        </div>
+</div>
+<h4 class="text-sm font-medium mb-4 leading-relaxed line-through text-on-surface-variant">Re-allocate 2.4TB Compute to Security Hub.</h4>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label text-on-surface-variant">EXECUTED BY: NEXUS_CORE</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Floating Activity Ticker -->
+<div class="fixed bottom-6 right-6 max-w-sm w-full bg-surface-container-high/80 backdrop-blur-xl border border-outline-variant/20 rounded-xl p-4 shadow-2xl hidden lg:block">
+<div class="flex items-center justify-between mb-3">
+<span class="text-[10px] font-label text-primary uppercase tracking-widest">Live Activity Log</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<p class="text-[10px] font-label leading-tight">
+<span class="text-primary-fixed">14:22:01</span> - Agent EPSILON moved TX-4092 to <span class="text-on-surface">Scheduled Queue</span>
+</p>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-1 h-8 bg-error rounded-full"></div>
+<p class="text-[10px] font-label leading-tight">
+<span class="text-error">14:21:44</span> - CRITICAL detection at Node-Delta. SIGMA responding.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-high border-t border-outline-variant/10 flex justify-around items-center py-3 px-6 z-50">
+<button class="flex flex-col items-center gap-1 text-[#C3F5FF]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="text-[10px] font-label uppercase">Command</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#E5E2E1]/60">
+<span class="material-symbols-outlined">memory</span>
+<span class="text-[10px] font-label uppercase">Agile</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#E5E2E1]/60">
+<span class="material-symbols-outlined">security</span>
+<span class="text-[10px] font-label uppercase">Shield</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#E5E2E1]/60">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-label uppercase">Config</span>
+</button>
+</nav>
+</body></html>
